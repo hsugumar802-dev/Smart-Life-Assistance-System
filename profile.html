@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether Intelligence | Profile</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ── BASE ── */
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: #07090d;
+      color: #ecedf6;
+      padding-bottom: 110px;
+      overflow-x: hidden;
+    }
+
+    /* ── ANIMATED MESH BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 60% 40% at 20% 10%, rgba(99, 102, 241, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 80% 80%, rgba(56, 189, 248, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 50% 50%, rgba(168, 85, 247, 0.06) 0%, transparent 60%);
+      animation: meshShift 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes meshShift {
+      0% {
+        opacity: 1;
+        filter: hue-rotate(0deg);
+      }
+
+      100% {
+        opacity: .85;
+        filter: hue-rotate(20deg);
+      }
+    }
+
+    /* ── GLASS CARDS (LAYERED) ── */
+    .glass-card {
+      background: rgba(15, 18, 27, 0.55);
+      backdrop-filter: blur(28px) saturate(1.4);
+      -webkit-backdrop-filter: blur(28px) saturate(1.4);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow:
+        0 2px 24px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    /* ── PROFILE AVATAR GLOW RING ── */
+    .avatar-ring {
+      position: relative;
+      display: inline-block;
+    }
+
+    .avatar-ring::before {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg,
+          #6366f1, #38bdf8, #a855f7, #ec4899, #6366f1);
+      animation: ringSpin 4s linear infinite;
+      z-index: 0;
+    }
+
+    .avatar-ring::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      background: #07090d;
+      z-index: 1;
+    }
+
+    .avatar-ring img {
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes ringDrift {
+
+      0%,
+      100% {
+        filter: blur(0px);
+      }
+
+      50% {
+        filter: blur(1px);
+      }
+    }
+
+    @keyframes ringFloat {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes ringSpinAlt {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes ringPulse {
+
+      0%,
+      100% {
+        opacity: .8;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.04);
+      }
+    }
+
+    @keyframes ringScale {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.06);
+      }
+    }
+
+    @keyframes ringRotate {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+
+      50% {
+        transform: rotate(180deg) scale(1.04);
+      }
+
+      100% {
+        transform: rotate(360deg) scale(1);
+      }
+    }
+
+    @keyframes ringSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ── DOMAIN BADGE ── */
+    .domain-badge {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(168, 85, 247, 0.2));
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      animation: badgePulse 3s ease-in-out infinite;
+    }
+
+    @keyframes badgePulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.15);
+      }
+
+      50% {
+        box-shadow: 0 0 12px 4px rgba(139, 92, 246, 0.08);
+      }
+    }
+
+    /* ── OPTIONS (BENTO STYLE) ── */
+    .option-card {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .option-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.35s;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.06), rgba(99, 102, 241, 0.04));
+    }
+
+    .option-card:hover::before {
+      opacity: 1;
+    }
+
+    .option-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.15);
+      box-shadow: 0 8px 30px rgba(56, 189, 248, 0.06);
+    }
+
+    .option-card:active {
+      transform: scale(0.98);
+    }
+
+    .option-icon-wrap {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .option-arrow {
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: all 0.3s;
+    }
+
+    .option-card:hover .option-arrow {
+      opacity: 0.5;
+      transform: translateX(0);
+    }
+
+    /* ── HEADER ── */
+    .profile-header {
+      background: rgba(7, 9, 13, 0.65);
+      backdrop-filter: blur(20px) saturate(1.2);
+      -webkit-backdrop-filter: blur(20px) saturate(1.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    /* ── FLOAT NAV ── */
+    .floating-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 420px;
+      z-index: 999;
+    }
+
+    .nav-container {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      padding: 6px;
+      border-radius: 26px;
+      background: rgba(12, 15, 22, 0.8);
+      backdrop-filter: blur(22px) saturate(1.3);
+      -webkit-backdrop-filter: blur(22px) saturate(1.3);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+
+    .nav-item {
+      flex: 1;
+      text-align: center;
+      font-size: 10px;
+      color: #4b5563;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .nav-item.active {
+      color: #38bdf8;
+      transform: translateY(-4px);
+      filter: drop-shadow(0 2px 8px rgba(56, 189, 248, 0.25));
+    }
+
+    #nav-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 6px;
+      width: calc((100% - 12px) / 5);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(99, 102, 241, 0.08));
+      border-radius: 18px;
+      transition: 0.3s;
+      border: 1px solid rgba(56, 189, 248, 0.08);
+    }
+
+    /* ── MODAL ── */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: rgba(15, 18, 27, 0.85);
+      backdrop-filter: blur(32px) saturate(1.5);
+      -webkit-backdrop-filter: blur(32px) saturate(1.5);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow:
+        0 24px 80px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .modal-input {
+      background: rgba(30, 35, 50, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.25s;
+    }
+
+    .modal-input:focus {
+      outline: none;
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.08);
+      background: rgba(30, 35, 50, 0.8);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(55, 65, 81, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(55, 65, 81, 0.7);
+    }
+
+    /* ── STAT CHIPS ── */
+    .stat-chip {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+      flex: 1;
+    }
+
+    /* ── LOGOUT CARD ── */
+    .logout-card {
+      background: rgba(239, 68, 68, 0.04);
+      border: 1px solid rgba(239, 68, 68, 0.1);
+      transition: all 0.3s;
+    }
+
+    .logout-card:hover {
+      background: rgba(239, 68, 68, 0.08);
+      border-color: rgba(239, 68, 68, 0.2);
+      box-shadow: 0 4px 20px rgba(239, 68, 68, 0.06);
+    }
+
+    /* ── FADE-IN ── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-up {
+      animation: fadeUp 0.5s ease-out both;
+    }
+
+    .delay-1 {
+      animation-delay: 0.08s;
+    }
+
+    .delay-2 {
+      animation-delay: 0.16s;
+    }
+
+    .delay-3 {
+      animation-delay: 0.24s;
+    }
+
+    .delay-4 {
+      animation-delay: 0.32s;
+    }
+
+    .delay-5 {
+      animation-delay: 0.40s;
+    }
+
+    .delay-6 {
+      animation-delay: 0.48s;
+    }
+  </style>
+</head>
+
+<body data-page="profile">
+
+  <!-- HEADER -->
+  <header class="profile-header fixed top-0 w-full h-16 flex items-center justify-between px-6 z-50">
+    <div class="flex items-center gap-3">
+      <span class="material-symbols-outlined text-indigo-400 text-xl">person</span>
+      <h1 class="text-lg font-semibold text-white tracking-tight">Profile</h1>
+    </div>
+    <button onclick="openModal()"
+      class="text-sm font-semibold text-indigo-300 hover:text-white transition-all px-4 py-1.5 bg-indigo-500/10 hover:bg-indigo-500/20 rounded-xl border border-indigo-500/15 flex items-center gap-1.5">
+      <span class="material-symbols-outlined text-base">edit</span>
+      Edit
+    </button>
+  </header>
+
+  <!-- MAIN -->
+  <main class="pt-24 px-5 space-y-5">
+
+    <!-- ▸ PROFILE HERO CARD -->
+    <div class="glass-card p-8 rounded-3xl text-center fade-up">
+      <div class="avatar-ring mx-auto mb-4" style="width:96px;height:96px;">
+        <img id="profilePic" class="w-24 h-24 rounded-full object-cover">
+      </div>
+      <h2 id="profileName" class="font-bold text-2xl tracking-tight"></h2>
+      <p id="profileEmail" class="text-sky-400/80 text-sm mt-1 flex items-center justify-center gap-1">
+      </p>
+      <div
+        class="domain-badge inline-block mt-3 px-4 py-1.5 text-indigo-200 text-xs font-bold rounded-full tracking-wide"
+        id="profileDomain">Professional User</div>
+      <p id="profileBio" class="text-xs text-slate-400 mt-3 max-w-[260px] mx-auto leading-relaxed"></p>
+
+      <!-- STAT CHIPS -->
+      <div class="flex gap-3 mt-5">
+        <div class="stat-chip">
+          <div class="text-sky-400 font-bold text-lg">12</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Predictions</div>
+        </div>
+        <div class="stat-chip">
+          <div class="text-indigo-400 font-bold text-lg">3</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Tools Used</div>
+        </div>
+        <div class="stat-chip">
+          <div class="text-emerald-400 font-bold text-lg">94%</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Accuracy</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ▸ SECTION LABEL -->
+    <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-widest px-1 fade-up delay-1">Account Settings
+    </p>
+
+    <!-- ▸ OPTIONS (BENTO CARDS) -->
+    <div class="space-y-3">
+
+      <div class="glass-card rounded-2xl p-4 option-card cursor-pointer flex items-center gap-4 fade-up delay-2"
+        onclick="backupData()">
+        <div class="option-icon-wrap bg-emerald-500/10">
+          <span class="material-symbols-outlined text-emerald-400">cloud_download</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm font-semibold text-white">Backup Data</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Export predictions as JSON · Module 13</div>
+        </div>
+        <span class="material-symbols-outlined text-slate-600 option-arrow">chevron_right</span>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 option-card cursor-pointer flex items-center gap-4 fade-up delay-3"
+        onclick="restoreData()">
+        <div class="option-icon-wrap bg-amber-500/10">
+          <span class="material-symbols-outlined text-amber-400">cloud_upload</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm font-semibold text-white">Restore Data</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Import backup file · Module 13</div>
+        </div>
+        <span class="material-symbols-outlined text-slate-600 option-arrow">chevron_right</span>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 option-card cursor-pointer flex items-center gap-4 fade-up delay-4">
+        <div class="option-icon-wrap bg-indigo-500/10">
+          <span class="material-symbols-outlined text-indigo-400">extension</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm font-semibold text-white">Connected Integrations</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Manage third-party services</div>
+        </div>
+        <span class="material-symbols-outlined text-slate-600 option-arrow">chevron_right</span>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 option-card cursor-pointer flex items-center gap-4 fade-up delay-5"
+        onclick="resetProfile()">
+        <div class="option-icon-wrap bg-slate-500/10">
+          <span class="material-symbols-outlined text-slate-400">refresh</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm font-semibold text-white">Reset Data</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Restore default profile settings</div>
+        </div>
+        <span class="material-symbols-outlined text-slate-600 option-arrow">chevron_right</span>
+      </div>
+
+      <!-- LOGOUT (SEPARATED) -->
+      <div class="logout-card rounded-2xl p-4 cursor-pointer flex items-center gap-4 fade-up delay-6"
+        onclick="logout()">
+        <div class="option-icon-wrap bg-rose-500/10">
+          <span class="material-symbols-outlined text-rose-400">logout</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm font-semibold text-rose-400">Logout</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Sign out of your account</div>
+        </div>
+        <span class="material-symbols-outlined text-rose-500/30 option-arrow">chevron_right</span>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal">
+    <div class="modal-panel p-6 rounded-3xl w-[90%] max-w-md space-y-4">
+
+      <div class="flex items-center gap-2 mb-1">
+        <span class="material-symbols-outlined text-indigo-400">person_edit</span>
+        <h3 class="text-lg font-bold">Edit Profile & Domain (Module 16)</h3>
+      </div>
+
+      <input id="nameInput" placeholder="Name"
+        class="modal-input w-full p-3 rounded-xl text-sm text-white placeholder-slate-500">
+      <input id="emailInput" placeholder="Email"
+        class="modal-input w-full p-3 rounded-xl text-sm text-white placeholder-slate-500">
+      <select id="domainInput" class="modal-input w-full p-3 rounded-xl text-sm text-slate-300">
+        <option value="Student User">Student User</option>
+        <option value="Professional User">Professional User</option>
+        <option value="General User">General User</option>
+      </select>
+      <input id="bioInput" placeholder="Bio"
+        class="modal-input w-full p-3 rounded-xl text-sm text-white placeholder-slate-500">
+
+      <div class="pt-1">
+        <label class="text-[11px] text-slate-500 font-semibold uppercase tracking-wider mb-1 block">Profile
+          Photo</label>
+        <input type="file" id="imgInput"
+          class="w-full text-sm text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-indigo-500/15 file:text-indigo-300 hover:file:bg-indigo-500/25 file:transition-all file:cursor-pointer">
+      </div>
+
+      <div class="flex gap-3 pt-2">
+        <button onclick="saveProfile()" class="btn-primary w-full py-3 rounded-xl text-sm">Save Changes</button>
+        <button onclick="closeModal()"
+          class="btn-secondary w-full py-3 rounded-xl text-sm text-slate-300">Cancel</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FLOAT NAV -->
+  <nav class="floating-nav">
+    <div class="nav-container">
+
+      <div id="nav-indicator"></div>
+
+      <a href="insights.html" class="nav-item" data-page="insights">
+        <span class="material-symbols-outlined">insights</span>
+        <span>Insights</span>
+      </a>
+
+      <a href="history.html" class="nav-item" data-page="history">
+        <span class="material-symbols-outlined">history</span>
+        <span>History</span>
+      </a>
+
+
+      <a href="tools.html" class="nav-item" data-page="tools">
+        <span class="material-symbols-outlined">build</span>
+        <span>Tools</span>
+      </a>
+
+      <a href="help.html" class="nav-item" data-page="help">
+        <span class="material-symbols-outlined">support_agent</span>
+        <span>Help</span>
+      </a>
+
+      <a href="profile.html" class="nav-item" data-page="profile">
+        <span class="material-symbols-outlined">person</span>
+        <span>Profile</span>
+      </a>
+
+    </div>
+  </nav>
+
+  <!-- SCRIPT -->
+  <script>
+
+    /* 🔥 NEW STORAGE SYSTEM */
+    const STORAGE_KEY = "aether_profile_v2";
+
+    /* DEFAULT DATA */
+    const defaultProfile = {
+      name: "Alex Mercer",
+      email: "alex@email.com",
+      domain: "Professional User",
+      bio: "Productivity & AI Enthusiast ",
+      image: "e6aab16f-c9e1-4e6c-aa18-2caf3d731d98.jpg" // ✅ replaced image
+    };
+
+    /* LOAD OR INIT */
+    function loadProfile() {
+      let data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+      if (!data) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultProfile));
+        data = defaultProfile;
+      }
+
+      document.getElementById("profileName").innerText = data.name;
+      document.getElementById("profileEmail").innerText = data.email;
+      document.getElementById("profileDomain").innerText = data.domain || "Professional User";
+      document.getElementById("profileBio").innerText = data.bio;
+      document.getElementById("profilePic").src = data.image;
+    }
+
+    /* SAVE */
+    function saveProfile() {
+      let data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+      data.name = document.getElementById("nameInput").value || data.name;
+      data.email = document.getElementById("emailInput").value || data.email;
+      data.domain = document.getElementById("domainInput").value || data.domain;
+      data.bio = document.getElementById("bioInput").value || data.bio;
+
+      if (document.getElementById("imgInput").files[0]) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          data.image = e.target.result;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          window.location.reload();
+        };
+        reader.readAsDataURL(document.getElementById("imgInput").files[0]);
+      } else {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        window.location.reload();
+      }
+    }
+
+    /* BACKUP & RESTORE MODULE */
+    function backupData() {
+      let data = localStorage.getItem("aether_history");
+      if (!data) { alert("No prediction data to backup."); return; }
+
+      const blob = new Blob([data], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "aether_backup.json";
+      a.click();
+      alert("Data backed up successfully!");
+    }
+
+    function restoreData() {
+      let input = document.createElement("input");
+      input.type = "file";
+      input.accept = ".json";
+      input.onchange = e => {
+        let file = e.target.files[0];
+        let reader = new FileReader();
+        reader.onload = res => {
+          localStorage.setItem("aether_history", res.target.result);
+          alert("Data restored successfully!");
+        };
+        reader.readAsText(file);
+      };
+      input.click();
+    }
+
+    /* RESET */
+    function resetProfile() {
+      if (confirm("Reset profile?")) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultProfile));
+        loadProfile();
+      }
+    }
+
+    /* LOGOUT */
+    function logout() {
+      if (confirm("Logout?")) {
+
+        document.body.style.opacity = "0.5";
+
+        setTimeout(() => {
+          localStorage.removeItem("aether_profile_v2");
+          window.location.href = "login.html";
+        }, 500);
+      }
+    }
+
+    /* MODAL */
+    function openModal() {
+      let data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (data) {
+        document.getElementById("nameInput").value = data.name;
+        document.getElementById("emailInput").value = data.email;
+        document.getElementById("domainInput").value = data.domain || "Professional User";
+        document.getElementById("bioInput").value = data.bio;
+      }
+      document.getElementById("modal").classList.add("active");
+    }
+    function closeModal() {
+      document.getElementById("modal").classList.remove("active");
+    }
+
+    /* NAV */
+    const indicator = document.getElementById("nav-indicator");
+    const items = document.querySelectorAll(".nav-item");
+    const page = document.body.dataset.page;
+
+    let index = 0;
+    items.forEach((item, i) => {
+      if (item.dataset.page === page) index = i;
+    });
+
+    function setActive(i) {
+      indicator.style.transform = `translateX(${i * 100}%)`;
+      items.forEach((item, idx) => {
+        item.classList.toggle("active", idx === i);
+      });
+    }
+
+    setActive(index);
+
+    /* INIT */
+    loadProfile();
+
+  </script>
+
+</body>
+
+</html>

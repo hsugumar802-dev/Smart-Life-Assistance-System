@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether Intelligence | History</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: #0b0e14;
+      color: #ecedf6;
+      margin: 0;
+      padding-bottom: 110px;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .glass-card {
+      background: rgba(22, 26, 33, 0.65);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: 0.3s;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.15);
+    }
+
+    /* FLOATING NAV */
+    .floating-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 420px;
+      z-index: 999;
+    }
+
+    .nav-container {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      padding: 6px;
+      border-radius: 26px;
+      background: rgba(20, 25, 35, 0.75);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+    }
+
+    .nav-item {
+      flex: 1;
+      text-align: center;
+      font-size: 10px;
+      color: #6b7280;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 1;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .nav-item span:first-child {
+      font-size: 20px;
+    }
+
+    .nav-item.active {
+      color: #38bdf8;
+      transform: translateY(-4px);
+    }
+
+    #nav-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 6px;
+      width: calc((100% - 12px) / 5);
+      background: rgba(56, 189, 248, 0.15);
+      border-radius: 18px;
+      transition: 0.3s;
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+
+<body data-page="history">
+
+  <header class="fixed top-0 left-0 w-full h-16 flex items-center px-6 bg-zinc-900/70 backdrop-blur-xl border-b border-white/10 z-50">
+    <h1 class="text-lg font-semibold text-white">History & Comparison</h1>
+  </header>
+
+  <main class="pt-24 pb-28 px-6 space-y-6">
+
+    <!-- COMPARISON MODULE (15) -->
+    <section class="glass-card p-6 rounded-2xl">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="material-symbols-outlined text-indigo-400">compare_arrows</span>
+        <h3 class="font-bold">Comparison Module</h3>
+      </div>
+      <div id="comparisonBox" class="text-sm text-slate-300">
+        Loading comparison data...
+      </div>
+    </section>
+
+    <!-- ACTIVITY HISTORY MODULE (11) -->
+    <h3 class="font-bold text-lg mt-6 mb-4">Prediction History</h3>
+    
+    <div id="timeline" class="space-y-4">
+      <!-- Generated via JS -->
+    </div>
+
+    <button onclick="clearHistory()" class="w-full bg-rose-500/20 text-rose-500 hover:bg-rose-500/30 font-bold py-3 rounded-xl text-sm transition">
+      Clear History
+    </button>
+
+  </main>
+
+  <!-- FLOATING NAV -->
+  <nav class="floating-nav">
+    <div class="nav-container">
+
+      <div id="nav-indicator"></div>
+
+      <a href="insights.html" class="nav-item" data-page="insights">
+        <span class="material-symbols-outlined">insights</span>
+        <span>Predict</span>
+      </a>
+
+      <a href="history.html" class="nav-item" data-page="history">
+        <span class="material-symbols-outlined">history</span>
+        <span>History</span>
+      </a>
+
+
+      <a href="tools.html" class="nav-item" data-page="tools">
+        <span class="material-symbols-outlined">build</span>
+        <span>Tools</span>
+      </a>
+
+      <a href="help.html" class="nav-item" data-page="help">
+        <span class="material-symbols-outlined">support_agent</span>
+        <span>Help</span>
+      </a>
+
+      <a href="profile.html" class="nav-item" data-page="profile">
+        <span class="material-symbols-outlined">person</span>
+        <span>Profile</span>
+      </a>
+
+    </div>
+  </nav>
+
+  <script>
+    // Load History & Comparison
+    function loadHistory() {
+      let history = JSON.parse(localStorage.getItem("aether_history") || "[]");
+      let timeline = document.getElementById("timeline");
+      let comparisonBox = document.getElementById("comparisonBox");
+
+      timeline.innerHTML = "";
+
+      if (history.length === 0) {
+        timeline.innerHTML = "<p class='text-sm text-slate-500'>No past predictions found.</p>";
+        comparisonBox.innerHTML = "Not enough data to compare. Generate at least 2 predictions.";
+        return;
+      }
+
+      // Render Comparison Module
+      if (history.length >= 2) {
+        let current = history[0].score;
+        let previous = history[1].score;
+        let diff = current - previous;
+        let trendIcon = diff >= 0 ? "trending_up" : "trending_down";
+        let trendColor = diff >= 0 ? "text-emerald-400" : "text-rose-400";
+        let trendText = diff >= 0 ? "Increase" : "Decrease";
+
+        comparisonBox.innerHTML = `
+          <div class="flex items-center gap-4">
+            <div class="text-4xl font-black ${trendColor}">${current}</div>
+            <div>
+              <p class="text-xs text-slate-400">Current Score</p>
+              <p class="flex items-center gap-1 ${trendColor} text-sm font-semibold">
+                <span class="material-symbols-outlined text-sm">${trendIcon}</span> 
+                ${Math.abs(diff)} pt ${trendText} vs previous
+              </p>
+            </div>
+          </div>
+        `;
+      } else {
+        comparisonBox.innerHTML = "Not enough data to compare. Generate at least 2 predictions.";
+      }
+
+      // Render Activity History Module
+      history.forEach((item) => {
+        let div = document.createElement("div");
+        div.className = "glass-card p-4 rounded-xl";
+        div.innerHTML = `
+          <div class="flex justify-between items-start mb-2">
+            <div>
+              <h4 class="font-semibold text-white">Stability Score: ${item.score}</h4>
+              <p class="text-xs text-slate-400">${item.date}</p>
+            </div>
+            <span class="text-xs font-bold px-2 py-1 rounded bg-slate-800 ${item.risk.includes('Critical') ? 'text-rose-400' : (item.risk.includes('Moderate') ? 'text-amber-400' : 'text-emerald-400')}">${item.risk}</span>
+          </div>
+        `;
+        timeline.appendChild(div);
+      });
+    }
+
+    function clearHistory() {
+      localStorage.removeItem("aether_history");
+      loadHistory();
+    }
+
+    loadHistory();
+
+    // NAV LOGIC
+    const indicator = document.getElementById("nav-indicator");
+    const items = document.querySelectorAll(".nav-item");
+    const page = document.body.dataset.page;
+
+    let index = 0;
+    items.forEach((item, i) => { if (item.dataset.page === page) index = i; });
+
+    function setActive(i) {
+      indicator.style.transform = `translateX(${i * 100}%)`;
+      items.forEach((item, idx) => { item.classList.toggle("active", idx === i); });
+    }
+    setActive(index);
+    items.forEach((item, i) => { item.addEventListener("click", () => setActive(i)); });
+  </script>
+
+</body>
+</html>

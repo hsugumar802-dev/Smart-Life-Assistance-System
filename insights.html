@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether Intelligence | Prediction</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: #0b0e14;
+      color: #ecedf6;
+      overflow-x: hidden;
+      padding-bottom: 100px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+
+    .glass-card {
+      background: rgba(22, 26, 33, 0.65);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+    }
+
+    /* FLOATING NAV */
+    .floating-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 420px;
+      z-index: 999;
+    }
+
+    .nav-container {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      padding: 6px;
+      border-radius: 26px;
+      background: rgba(20, 25, 35, 0.85);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-item {
+      flex: 1;
+      text-align: center;
+      font-size: 10px;
+      color: #6b7280;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 1;
+      transition: 0.3s;
+      text-decoration: none;
+      padding: 4px 0;
+    }
+
+    .nav-item span:first-child {
+      font-size: 20px;
+    }
+
+    .nav-item.active {
+      color: #38bdf8;
+      transform: translateY(-4px);
+    }
+
+    #nav-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 6px;
+      width: calc((100% - 12px) / 5);
+      background: rgba(56, 189, 248, 0.15);
+      border-radius: 18px;
+      transition: 0.3s;
+    }
+
+    /* Chart container fix */
+    .chart-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .chart-box.line-chart {
+      height: 200px;
+    }
+
+    .chart-box.small-chart {
+      height: 180px;
+    }
+  </style>
+</head>
+
+<body data-page="insights">
+
+  <!-- HEADER & NOTIFICATION MODULE -->
+  <header
+    class="fixed top-0 left-0 w-full h-16 flex items-center justify-between px-6 bg-slate-950/70 backdrop-blur-xl border-b border-white/10 z-50">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-sky-400 to-indigo-500 flex items-center justify-center">
+        <span class="material-symbols-outlined text-white text-lg">psychology</span>
+      </div>
+      <h1 class="text-lg font-semibold text-white">AI Predictor</h1>
+    </div>
+    <button onclick="toggleNotifications()" class="relative text-slate-400 hover:text-white transition">
+      <span class="material-symbols-outlined">notifications</span>
+      <span id="notifBadge"
+        class="absolute -top-1 -right-1 w-3 h-3 bg-rose-500 rounded-full animate-pulse hidden"></span>
+    </button>
+  </header>
+
+  <!-- NOTIFICATION PANEL -->
+  <div id="notifPanel" class="fixed top-16 right-6 w-72 glass-card p-4 hidden z-50">
+    <h3 class="font-bold text-sm mb-3">Notifications</h3>
+    <div id="notifList" class="space-y-2 text-xs text-slate-400">
+      <p>No new alerts.</p>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="pt-24 pb-28 px-6 max-w-6xl mx-auto space-y-6" id="reportContent">
+
+    <div class="flex justify-between items-end">
+      <div>
+        <h2 class="text-2xl font-bold">Stability Dashboard</h2>
+        <p class="text-sm text-slate-400">AI-driven life prediction based on daily metrics.</p>
+      </div>
+      <!-- PDF EXPORT MODULE -->
+      <button id="exportBtn" onclick="exportPDF()"
+        class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 px-3 py-2 rounded-lg text-sm transition">
+        <span class="material-symbols-outlined text-sm">picture_as_pdf</span> Export
+      </button>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+
+      <!-- AI PREDICTION MODULE (INPUT) -->
+      <section class="glass-card p-6 flex flex-col justify-center">
+        <h3 class="mb-5 font-semibold text-sky-400 flex items-center gap-2">
+          <span class="material-symbols-outlined">tune</span> Input Metrics
+        </h3>
+        <div class="space-y-5">
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <label>Sleep Hours</label>
+              <span id="sleepVal" class="font-bold text-sky-400">7 hr</span>
+            </div>
+            <input type="range" id="sleepInput" min="0" max="12" step="0.5" value="7" class="w-full accent-sky-500"
+              oninput="document.getElementById('sleepVal').innerText = this.value + ' hr'">
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <label>Stress Level (1-10)</label>
+              <span id="stressVal" class="font-bold text-rose-400">5</span>
+            </div>
+            <input type="range" id="stressInput" min="1" max="10" value="5" class="w-full accent-rose-500"
+              oninput="document.getElementById('stressVal').innerText = this.value">
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <label id="workLabel">Work Hours</label>
+              <span id="workVal" class="font-bold text-amber-400">8 hr</span>
+            </div>
+            <input type="range" id="workInput" min="0" max="16" step="0.5" value="8" class="w-full accent-amber-500"
+              oninput="document.getElementById('workVal').innerText = this.value + ' hr'">
+          </div>
+          <button onclick="predictStability()"
+            class="w-full bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-bold py-3 rounded-xl hover:opacity-90 transition">
+            Generate Prediction
+          </button>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <div class="space-y-6">
+        <!-- SCORE DISPLAY -->
+        <section class="glass-card p-6 text-center relative overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-b from-sky-500/5 to-transparent pointer-events-none"></div>
+          <h3 class="font-semibold text-slate-400 mb-2">Stability Score</h3>
+          <div class="text-6xl font-black mb-2" id="scoreDisplay">--</div>
+          <div class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-slate-800" id="riskDisplay">Awaiting
+            Input</div>
+        </section>
+
+        <!-- AI EXPLANATION & RECOMMENDATION -->
+        <section class="glass-card p-6 space-y-4 hidden" id="aiInsightsSection">
+          <div>
+            <h4 class="text-xs font-bold text-indigo-400 uppercase mb-1">AI Explanation</h4>
+            <p class="text-sm text-slate-300" id="explanationText"></p>
+          </div>
+          <div class="h-px w-full bg-white/10"></div>
+          <div>
+            <h4 class="text-xs font-bold text-emerald-400 uppercase mb-1">Smart Recommendation</h4>
+            <p class="text-sm text-slate-300" id="recommendationText"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ANALYTICS MODULE -->
+    <section id="analyticsModule" class="glass-card p-6 mt-6">
+      <h3 class="mb-1 font-semibold text-white text-lg">Analytics Module</h3>
+      <p class="text-xs text-slate-400 mb-5">Visualizing your progress and data distribution over time.</p>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Line Chart -->
+        <div class="col-span-1 md:col-span-3 bg-slate-900/50 p-4 rounded-xl border border-white/5">
+          <h4 class="text-sm font-semibold mb-2">Stability Progress Over Time</h4>
+          <div class="chart-box line-chart">
+            <canvas id="lineChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Bar Chart -->
+        <div id="barChartContainer" class="bg-slate-900/50 p-4 rounded-xl border border-white/5">
+          <h4 class="text-sm font-semibold mb-2">Metrics Comparison</h4>
+          <div class="chart-box small-chart">
+            <canvas id="barChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Pie Chart -->
+        <div id="pieChartContainer" class="bg-slate-900/50 p-4 rounded-xl border border-white/5">
+          <h4 class="text-sm font-semibold mb-2">Risk Distribution</h4>
+          <div class="chart-box small-chart">
+            <canvas id="pieChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Summary Stats -->
+        <div id="summaryStatsContainer"
+          class="bg-slate-900/50 p-4 rounded-xl border border-white/5 flex flex-col justify-center items-center text-center">
+          <span class="material-symbols-outlined text-4xl text-sky-400 mb-2">monitoring</span>
+          <h4 class="text-sm font-bold text-white mb-1">Data Insights</h4>
+          <p class="text-xs text-slate-400">High stress correlates with lower stability scores.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING NAV -->
+  <nav class="floating-nav" data-html2canvas-ignore>
+    <div class="nav-container">
+      <div id="nav-indicator"></div>
+
+      <a href="insights.html" class="nav-item" data-page="insights">
+        <span class="material-symbols-outlined">insights</span>
+        <span>Predict</span>
+      </a>
+      <a href="history.html" class="nav-item" data-page="history">
+        <span class="material-symbols-outlined">history</span>
+        <span>History</span>
+      </a>
+
+      <a href="tools.html" class="nav-item" data-page="tools">
+        <span class="material-symbols-outlined">build</span>
+        <span>Tools</span>
+      </a>
+      <a href="help.html" class="nav-item" data-page="help">
+        <span class="material-symbols-outlined">support_agent</span>
+        <span>Help</span>
+      </a>
+      <a href="profile.html" class="nav-item" data-page="profile">
+        <span class="material-symbols-outlined">person</span>
+        <span>Profile</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+
+    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.font.family = 'Manrope';
+
+    // --- CHART GRADIENTS ---
+    function getGradient(ctx, color1, color2) {
+      const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+      gradient.addColorStop(0, color1);
+      gradient.addColorStop(1, color2);
+      return gradient;
+    }
+
+    const ctxLine = document.getElementById('lineChart').getContext('2d');
+    const skyGradient = getGradient(ctxLine, 'rgba(56, 189, 248, 0.4)', 'rgba(56, 189, 248, 0)');
+
+    const ctxBar = document.getElementById('barChart').getContext('2d');
+    const barGradient1 = getGradient(ctxBar, 'rgba(56, 189, 248, 0.9)', 'rgba(56, 189, 248, 0.4)');
+    const barGradient2 = getGradient(ctxBar, 'rgba(244, 63, 94, 0.9)', 'rgba(244, 63, 94, 0.4)');
+    const barGradient3 = getGradient(ctxBar, 'rgba(245, 158, 11, 0.9)', 'rgba(245, 158, 11, 0.4)');
+
+    // Line Chart
+    let lineChartInstance = new Chart(ctxLine, {
+      type: 'line',
+      data: {
+        labels: [],
+        datasets: [{
+          label: 'Stability Score',
+          data: [],
+          borderColor: '#38bdf8',
+          backgroundColor: skyGradient,
+          fill: true,
+          tension: 0.4,
+          pointBackgroundColor: '#38bdf8',
+          pointBorderColor: '#fff',
+          pointHoverRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+            titleFont: { family: 'Manrope', size: 12 },
+            bodyFont: { family: 'Manrope', size: 14 },
+            padding: 10,
+            cornerRadius: 8
+          }
+        },
+        scales: {
+          y: {
+            min: 0, max: 100,
+            grid: { color: 'rgba(255,255,255,0.05)', drawBorder: false },
+            ticks: { padding: 10 }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { padding: 10 }
+          }
+        }
+      }
+    });
+
+    // Bar Chart
+    let barChartInstance = new Chart(ctxBar, {
+      type: 'bar',
+      data: {
+        labels: ['Sleep', 'Stress', 'Work'],
+        datasets: [{
+          data: [0, 0, 0],
+          backgroundColor: [barGradient1, barGradient2, barGradient3],
+          borderRadius: 8,
+          barThickness: 25
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: 'rgba(255,255,255,0.05)', drawBorder: false },
+            ticks: { padding: 10 }
+          },
+          x: { grid: { display: false }, ticks: { padding: 10 } }
+        }
+      }
+    });
+
+    // Pie Chart
+    let pieChartInstance = new Chart(document.getElementById('pieChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Low Risk', 'Moderate', 'Critical'],
+        datasets: [{
+          data: [0, 0, 0],
+          backgroundColor: ['rgba(52,211,153,0.85)', 'rgba(251,191,36,0.85)', 'rgba(244,63,94,0.85)'],
+          borderWidth: 2,
+          borderColor: '#1e293b',
+          hoverOffset: 10
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              boxWidth: 12,
+              padding: 15,
+              font: { size: 11, family: 'Manrope' },
+              color: '#94a3b8'
+            }
+          }
+        },
+        cutout: '70%'
+      }
+    });
+
+    // --- AI PREDICTION ---
+    function predictStability() {
+      const sleep = parseFloat(document.getElementById("sleepInput").value);
+      const stress = parseFloat(document.getElementById("stressInput").value);
+      const work = parseFloat(document.getElementById("workInput").value);
+
+      let score = 50 + (sleep * 3.5) - (stress * 4) - (Math.max(0, work - 8) * 2);
+      score = Math.max(0, Math.min(100, Math.round(score)));
+
+      updateUI(score, sleep, stress, work);
+      saveToHistory(score, sleep, stress, work);
+
+      // 🔥 RESET INPUTS AFTER PREDICTION
+      setTimeout(() => {
+        document.getElementById("sleepInput").value = 0;
+        document.getElementById("stressInput").value = 0;
+        document.getElementById("workInput").value = 0;
+
+        document.getElementById("sleepVal").innerText = "0 hr";
+        document.getElementById("stressVal").innerText = "0";
+        document.getElementById("workVal").innerText = "0 hr";
+      }, 500);
+    }
+
+    function updateUI(score, sleep, stress, work) {
+      const scoreDisplay = document.getElementById("scoreDisplay");
+      scoreDisplay.innerText = score;
+
+      const riskDisplay = document.getElementById("riskDisplay");
+      const notifList = document.getElementById("notifList");
+      const notifBadge = document.getElementById("notifBadge");
+
+      let risk = "Low Risk";
+      let riskColor = "text-emerald-400 bg-emerald-400/10";
+
+      if (score < 40) {
+        risk = "Critical Risk";
+        riskColor = "text-rose-400 bg-rose-400/10";
+        scoreDisplay.className = "text-6xl font-black mb-2 text-rose-500 animate-pulse";
+        notifBadge.classList.remove("hidden");
+        notifList.innerHTML = `<p class="text-rose-400">⚠️ Alert: High Risk! Score: ${score}</p>`;
+      } else if (score < 70) {
+        risk = "Moderate Risk";
+        riskColor = "text-amber-400 bg-amber-400/10";
+        scoreDisplay.className = "text-6xl font-black mb-2 text-amber-500";
+        notifBadge.classList.remove("hidden");
+        notifList.innerHTML = `<p class="text-amber-400">⚠️ Moderate instability detected.</p>`;
+      } else {
+        scoreDisplay.className = "text-6xl font-black mb-2 text-emerald-500";
+        notifList.innerHTML = `<p class="text-emerald-400">✅ System stable. Keep it up!</p>`;
+      }
+
+      riskDisplay.className = `inline-block px-3 py-1 rounded-full text-xs font-bold ${riskColor}`;
+      riskDisplay.innerText = risk;
+
+      // Explanation & Recommendation
+      let explanation = "";
+      if (stress > 7) explanation += "High stress is severely impacting stability. ";
+      if (sleep < 6) explanation += "Insufficient sleep reduces stability. ";
+      if (work > 10) explanation += "Overworking causes burnout. ";
+      if (!explanation) explanation = "Metrics are well-balanced.";
+      document.getElementById("explanationText").innerText = explanation;
+
+      let rec = "";
+      if (stress > 7) rec += "Try meditation. ";
+      if (sleep < 6) rec += "Sleep 7-8 hours. ";
+      if (work > 10) rec += "Reduce workload. ";
+      if (!rec) rec = "Keep your routine!";
+      document.getElementById("recommendationText").innerText = rec;
+
+      document.getElementById("aiInsightsSection").classList.remove("hidden");
+
+      // Update Charts
+      updateCharts(sleep, stress, work);
+    }
+
+    function saveToHistory(score, sleep, stress, work) {
+      let history = JSON.parse(localStorage.getItem("aether_history") || "[]");
+      const risk = score < 40 ? "Critical" : (score < 70 ? "Moderate" : "Low");
+      history.unshift({
+        date: new Date().toLocaleString(),
+        score: score,
+        risk: risk,
+        metrics: { sleep, stress, work }
+      });
+      localStorage.setItem("aether_history", JSON.stringify(history.slice(0, 50)));
+      updateSummary(history);
+    }
+
+    function updateCharts(sleep, stress, work) {
+      let history = JSON.parse(localStorage.getItem("aether_history") || "[]");
+
+      // Line Chart
+      let labels = history.slice(0, 7).map(h => h.date.split(',')[0]).reverse();
+      let scores = history.slice(0, 7).map(h => h.score).reverse();
+      lineChartInstance.data.labels = labels;
+      lineChartInstance.data.datasets[0].data = scores;
+      lineChartInstance.update();
+
+      // Bar Chart
+      barChartInstance.data.datasets[0].data = [sleep, stress, work];
+      barChartInstance.update();
+
+      // Pie Chart
+      let low = 0, mid = 0, high = 0;
+      history.forEach(h => {
+        if (h.score >= 70) low++;
+        else if (h.score >= 40) mid++;
+        else high++;
+      });
+      pieChartInstance.data.datasets[0].data = [low, mid, high];
+      pieChartInstance.update();
+    }
+
+    function updateSummary(history) {
+      if (history.length === 0) return;
+      const latest = history[0];
+      let insight = "Balanced lifestyle detected.";
+      if (latest.metrics.stress > 7) insight = "High stress reduces stability.";
+      else if (latest.metrics.sleep < 6) insight = "Low sleep impacts stability.";
+      else if (latest.metrics.work > 10) insight = "Overworking affects balance.";
+
+      const avgScore = Math.round(history.reduce((acc, curr) => acc + curr.score, 0) / history.length);
+      document.querySelector("#summaryStatsContainer p").innerHTML = `Avg Score: <b>${avgScore}</b><br>${insight}`;
+    }
+
+    function initDashboard() {
+      let history = JSON.parse(localStorage.getItem("aether_history") || "[]");
+      if (history.length > 0) {
+        const last = history[0];
+        updateUI(last.score, last.metrics.sleep, last.metrics.stress, last.metrics.work);
+        updateSummary(history);
+      }
+      applyDomainRules();
+    }
+
+    function applyDomainRules() {
+      const profile = JSON.parse(localStorage.getItem("aether_profile_v2") || "{}");
+      const domain = profile.domain || "Professional User";
+
+      const workLabel = document.getElementById("workLabel");
+      const exportBtn = document.getElementById("exportBtn");
+      const pieChartContainer = document.getElementById("pieChartContainer");
+
+      if (domain === "Student User") {
+        workLabel.innerText = "Study Hours";
+        document.querySelector('h2').innerText = "Academic Dashboard";
+        // Customize icons for students
+        document.querySelector('.material-symbols-outlined[textContent="psychology"]').innerText = "school";
+      } else if (domain === "General User") {
+        exportBtn.style.display = "none";
+        pieChartContainer.style.display = "none";
+        document.getElementById("summaryStatsContainer").classList.add("md:col-span-2");
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initDashboard);
+
+    // Notifications
+    function toggleNotifications() {
+      document.getElementById("notifPanel").classList.toggle("hidden");
+      document.getElementById("notifBadge").classList.add("hidden");
+    }
+
+    // PDF Export
+    function exportPDF() {
+      const element = document.getElementById("reportContent");
+
+      // 🔥 FIX 1: Wait for charts to fully render
+      setTimeout(() => {
+
+        // 🔥 FIX 2: Force white background for PDF (prevents blank output)
+        element.style.background = "#ffffff";
+        element.style.color = "#000000";
+
+        const opt = {
+          margin: 0.5,
+          filename: 'Aether_Stability_Report.pdf',
+          image: { type: 'jpeg', quality: 1 },
+
+          // 🔥 FIX 3: Proper canvas rendering
+          html2canvas: {
+            scale: 3,
+            useCORS: true,
+            logging: false,
+            backgroundColor: "#ffffff"
+          },
+
+          // 🔥 FIX 4: A4 size (more stable than letter)
+          jsPDF: {
+            unit: 'mm',
+            format: 'a4',
+            orientation: 'portrait'
+          }
+        };
+
+        html2pdf().set(opt).from(element).save().then(() => {
+
+          // 🔥 Restore original dark theme after export
+          element.style.background = "";
+          element.style.color = "";
+
+        });
+
+      }, 800); // wait 800ms for charts
+    }
+
+    // Nav
+    const indicator = document.getElementById("nav-indicator");
+    const items = document.querySelectorAll(".nav-item");
+    const page = document.body.dataset.page;
+    let index = 0;
+
+    items.forEach((item, i) => {
+      if (item.dataset.page === page) index = i;
+    });
+
+    function setActive(i) {
+      indicator.style.transform = `translateX(${i * 100}%)`;
+      items.forEach((item, idx) => {
+        item.classList.toggle("active", idx === i);
+      });
+    }
+
+    setActive(index);
+
+  </script>
+
+</body>
+
+</html>

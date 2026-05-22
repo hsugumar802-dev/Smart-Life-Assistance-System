@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMINAL Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-zinc-950 text-white">
+
+    <!-- 🔷 HEADER -->
+    <header class="p-5 flex justify-between items-center border-b border-zinc-800">
+        <h1 class="text-xl font-semibold">LUMINAL Intelligence</h1>
+        <button data-action="logout" class="bg-red-500 px-4 py-2 rounded-xl">Logout</button>
+    </header>
+
+    <!-- 🔷 PROFILE -->
+    <section class="p-6">
+        <div class="bg-zinc-900 p-6 rounded-2xl shadow-lg flex items-center gap-6">
+
+            <img src="https://i.pravatar.cc/100" class="w-20 h-20 rounded-full" />
+
+            <div>
+                <h2 class="text-lg font-semibold">User Profile</h2>
+                <p class="text-zinc-400 text-sm">AI System Operator</p>
+
+                <div class="mt-3 flex gap-3">
+                    <button data-action="editProfile" class="bg-blue-500 px-4 py-2 rounded-xl">Edit</button>
+                    <button data-action="deleteAccount" class="bg-red-600 px-4 py-2 rounded-xl">Delete</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 🔷 ACTION GRID -->
+    <section class="p-6 grid grid-cols-2 md:grid-cols-3 gap-5">
+
+        <button data-action="viewAnalytics" class="bg-zinc-900 p-5 rounded-2xl hover:bg-zinc-800 transition">
+            📊 View Analytics
+        </button>
+
+        <button data-action="clearAnalytics" class="bg-zinc-900 p-5 rounded-2xl hover:bg-zinc-800 transition">
+            🧹 Clear Analytics
+        </button>
+
+        <button data-action="downloadReport" class="bg-zinc-900 p-5 rounded-2xl hover:bg-zinc-800 transition">
+            📥 Download Report
+        </button>
+
+        <button data-action="scanSystem" class="bg-zinc-900 p-5 rounded-2xl hover:bg-zinc-800 transition">
+            🛡 Scan System
+        </button>
+
+        <button data-action="backupData" class="bg-zinc-900 p-5 rounded-2xl hover:bg-zinc-800 transition">
+            💾 Backup Data
+        </button>
+
+        <button data-action="restoreData" class="bg-zinc-900 p-5 rounded-2xl hover:bg-zinc-800 transition">
+            ♻ Restore Data
+        </button>
+
+        <button data-action="openSettings"
+            class="bg-zinc-900 p-5 rounded-2xl hover:bg-zinc-800 transition col-span-2 md:col-span-3">
+            ⚙ Settings
+        </button>
+
+    </section>
+
+    <!-- 🔷 TOAST -->
+    <div id="toast" class="hidden fixed bottom-10 right-10 bg-black text-white px-6 py-3 rounded-xl shadow-lg text-sm">
+    </div>
+
+    <!-- 🔷 SCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const toast = document.getElementById("toast");
+
+            function showToast(message) {
+                toast.innerText = message;
+                toast.classList.remove("hidden");
+
+                setTimeout(() => {
+                    toast.classList.add("hidden");
+                }, 2000);
+            }
+
+            function handleAction(action) {
+                switch (action) {
+
+                    case "editProfile":
+                        showToast("Opening profile editor...");
+                        break;
+
+                    case "logout":
+                        if (confirm("Logout now?")) {
+                            showToast("Logged out");
+                            setTimeout(() => window.location.href = "login.html", 1000);
+                        }
+                        break;
+
+                    case "deleteAccount":
+                        if (confirm("Delete your account permanently?")) {
+                            showToast("Account deleted");
+                        }
+                        break;
+
+                    case "viewAnalytics":
+                        showToast("Opening analytics...");
+                        window.location.href = "analytics.html";
+                        break;
+
+                    case "clearAnalytics":
+                        if (confirm("Clear all analytics?")) {
+                            showToast("Analytics cleared");
+                        }
+                        break;
+
+                    case "downloadReport":
+                        showToast("Downloading report...");
+                        break;
+
+                    case "scanSystem":
+                        showToast("Scanning system...");
+                        break;
+
+                    case "backupData":
+                        showToast("Backup started...");
+                        break;
+
+                    case "restoreData":
+                        showToast("Restoring data...");
+                        break;
+
+                    case "openSettings":
+                        showToast("Opening settings...");
+                        break;
+
+                    default:
+                        showToast("Unknown action");
+                }
+            }
+
+            // 🔥 Attach all button actions
+            document.querySelectorAll("[data-action]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const action = btn.getAttribute("data-action");
+                    handleAction(action);
+                });
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

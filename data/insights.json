@@ -1,0 +1,50 @@
+[
+  {
+    "user_id": 1,
+    "title": "Cognitive Fitness",
+    "value": "87.3%",
+    "change": "+5.2%",
+    "description": "Neural processing speed and accuracy metrics are in excellent range. Your cognitive baseline has improved 5.2% over the past 7 days.",
+    "icon": "psychology"
+  },
+  {
+    "user_id": 1,
+    "title": "Focus Depth",
+    "value": "6.8 hrs",
+    "change": "+1.2 hrs",
+    "description": "Average daily focus session duration. Recommend 2-3 more hours for optimal cognitive output.",
+    "icon": "visibility"
+  },
+  {
+    "user_id": 1,
+    "title": "Energy Level",
+    "value": "92%",
+    "change": "+3.1%",
+    "description": "Current neural energy reserves. Optimal metabolic state detected - perfect time for complex problem solving.",
+    "icon": "lightning_on"
+  },
+  {
+    "user_id": 1,
+    "title": "Sleep Quality",
+    "value": "8.4/10",
+    "change": "+0.6",
+    "description": "Sleep architecture shows healthy REM-to-NREM ratio. Dream recall frequency increasing.",
+    "icon": "bedtime"
+  },
+  {
+    "user_id": 1,
+    "title": "Stress Index",
+    "value": "23%",
+    "change": "-8.7%",
+    "description": "Cortisol levels trending downward. Meditation practice is showing measurable benefits.",
+    "icon": "mood"
+  },
+  {
+    "user_id": 1,
+    "title": "Neural Plasticity",
+    "value": "76.5%",
+    "change": "+2.4%",
+    "description": "Brain's capacity for learning and adaptation. New neural pathways forming efficiently.",
+    "icon": "hub"
+  }
+]

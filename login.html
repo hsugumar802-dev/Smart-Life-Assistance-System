@@ -1,0 +1,389 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Life Login</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 20% 10%, #0ea5e920, transparent 25%),
+        radial-gradient(circle at 80% 20%, #a855f720, transparent 25%),
+        linear-gradient(180deg, #020617, #020617);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(34, 211, 238, 0.08), transparent 70%);
+      pointer-events: none;
+      animation: ambientGlow 6s infinite alternate;
+    }
+
+    @keyframes ambientGlow {
+      from {
+        opacity: 0.3;
+      }
+
+      to {
+        opacity: 0.6;
+      }
+    }
+
+    .card {
+      width: 340px;
+      padding: 28px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(25px);
+      box-shadow: 0 20px 80px rgba(0, 0, 0, .6);
+      text-align: center;
+      animation: fadeIn 1s ease;
+      position: relative;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+      pointer-events: none;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .logo {
+      width: 70px;
+      height: 70px;
+      margin: auto;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 15px;
+      animation: pulseGlow 3s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 10px rgba(34, 211, 238, 0.2);
+      }
+
+      50% {
+        box-shadow: 0 0 25px rgba(34, 211, 238, 0.6);
+      }
+    }
+
+    .group {
+      text-align: left;
+      margin-top: 18px;
+    }
+
+    .group label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #94a3b8;
+    }
+
+    .input-box {
+      position: relative;
+      margin-top: 6px;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 12px 40px 12px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 23, 42, .9);
+      color: white;
+      outline: none;
+    }
+
+    .input-box input:focus {
+      border-color: #22d3ee;
+      box-shadow: 0 0 15px rgba(34, 211, 238, .5);
+    }
+
+    .eye {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #94a3b8;
+    }
+
+    .btn {
+      margin-top: 22px;
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #22d3ee, #38bdf8);
+      color: #020617;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: .3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transform: translateX(-100%);
+    }
+
+    .btn:hover::before {
+      transform: translateX(100%);
+      transition: 0.8s;
+    }
+
+    .btn:hover {
+      box-shadow: 0 0 20px rgba(34, 211, 238, .5);
+      transform: translateY(-1px);
+    }
+
+    .loader {
+      width: 16px;
+      height: 16px;
+      border: 2px solid black;
+      border-top: 2px solid transparent;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .errorPulse {
+      animation: errorFlash .4s;
+    }
+
+    @keyframes errorFlash {
+      0% {
+        box-shadow: 0 0 0 red;
+      }
+
+      50% {
+        box-shadow: 0 0 20px red;
+      }
+
+      100% {
+        box-shadow: 0 0 0 red;
+      }
+    }
+
+    .link {
+      margin-top: 12px;
+      font-size: 10px;
+      color: #94a3b8;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <div class="logo">
+      <span class="material-symbols-outlined text-cyan-400">memory</span>
+    </div>
+
+    <h1>SMART LIFE</h1>
+    <div class="sub">ASSISTANCE SYSTEM</div>
+
+    <form id="loginForm">
+
+      <div class="group">
+        <label>NEURAL IDENTIFIER</label>
+        <div class="input-box">
+          <input id="username" type="text" placeholder="Email or username">
+        </div>
+      </div>
+
+      <div class="group">
+        <label>ACCESS KEY</label>
+        <div class="input-box">
+          <input id="password" type="password" placeholder="••••••••">
+          <span id="eye" class="material-symbols-outlined eye">visibility</span>
+        </div>
+      </div>
+
+      <button id="loginBtn" class="btn">
+        <span id="btnText">AUTHORIZE ACCESS</span>
+        <span id="loader" class="loader hidden"></span>
+      </button>
+
+      <!-- 🔹 UPDATED ONLY THIS LINE -->
+      <div class="link" id="recoveryLink">EMERGENCY RECOVERY PATH</div>
+
+      <div id="msg" class="msg"></div>
+
+    </form>
+
+  </div>
+
+  <!-- 🔐 ADDED RECOVERY MODAL -->
+  <div id="recoveryModal" class="hidden fixed inset-0 flex items-center justify-center bg-black/60">
+    <div class="card" style="width:300px;">
+      <h2 style="margin-bottom:10px;">Recovery Access</h2>
+
+      <input id="recoveryEmail" type="text" placeholder="Enter Email"
+        style="width:100%;padding:10px;border-radius:10px;background:#020617;border:1px solid #334155;color:white;">
+
+      <button id="sendRecovery" class="btn" style="margin-top:15px;">
+        Send Reset Link
+      </button>
+
+      <div id="recoveryMsg" class="msg"></div>
+
+      <div onclick="closeRecovery()" style="margin-top:10px;font-size:12px;cursor:pointer;color:#94a3b8;">
+        Cancel
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const eye = document.getElementById("eye");
+    const password = document.getElementById("password");
+    const btn = document.getElementById("loginBtn");
+    const loader = document.getElementById("loader");
+    const btnText = document.getElementById("btnText");
+
+    eye.onclick = () => {
+      const type = password.type === "password" ? "text" : "password";
+      password.type = type;
+      eye.textContent = type === "password" ? "visibility" : "visibility_off";
+    };
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const user = document.getElementById("username").value;
+      const pass = password.value;
+      const msg = document.getElementById("msg");
+      const card = document.querySelector(".card");
+
+      loader.classList.remove("hidden");
+      btn.disabled = true;
+      btn.style.opacity = "0.7";
+
+      let steps = [
+        "Initializing neural scan...",
+        "Analyzing identity pattern...",
+        "Decrypting access key..."
+      ];
+
+      let i = 0;
+      let interval = setInterval(() => {
+        if (i < steps.length) btnText.innerText = steps[i++];
+        else clearInterval(interval);
+      }, 400);
+
+      setTimeout(() => {
+
+        if (user === "admin" && pass === "12345") {
+          msg.style.color = "#22c55e";
+          msg.innerText = "Access Granted";
+
+          setTimeout(() => {
+            window.location.href = "insights.html";
+          }, 800);
+
+        } else {
+          msg.style.color = "#ef4444";
+          msg.innerText = "Invalid Credentials";
+
+          card.classList.add("errorPulse");
+          setTimeout(() => card.classList.remove("errorPulse"), 400);
+
+          loader.classList.add("hidden");
+          btnText.innerText = "AUTHORIZE ACCESS";
+          btn.disabled = false;
+          btn.style.opacity = "1";
+        }
+
+      }, 1500);
+    });
+
+    // 🔐 RECOVERY FEATURE (ADDED ONLY)
+    const recoveryLink = document.getElementById("recoveryLink");
+    const recoveryModal = document.getElementById("recoveryModal");
+
+    recoveryLink.onclick = () => {
+      recoveryModal.classList.remove("hidden");
+    };
+
+    function closeRecovery() {
+      recoveryModal.classList.add("hidden");
+    }
+
+    document.getElementById("sendRecovery").onclick = () => {
+      const email = document.getElementById("recoveryEmail").value;
+      const msg = document.getElementById("recoveryMsg");
+
+      if (email === "") {
+        msg.style.color = "#ef4444";
+        msg.innerText = "Please enter your email";
+        return;
+      }
+
+      msg.style.color = "#22c55e";
+      msg.innerText = "Recovery link sent successfully";
+
+      setTimeout(() => {
+        closeRecovery();
+      }, 1500);
+    };
+  </script>
+
+</body>
+
+</html>

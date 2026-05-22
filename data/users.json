@@ -1,0 +1,13 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "password": "12345",
+    "email": "admin@luminal.com",
+    "profile": {
+      "name": "Alex Thorne",
+      "bio": "AI-powered life optimization specialist",
+      "avatar": "https://example.com/avatar.jpg"
+    }
+  }
+]

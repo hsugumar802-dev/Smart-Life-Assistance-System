@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help | Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #0b0e14;
+            color: white;
+            padding-bottom: 110px;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: #18181b;
+            border-radius: 16px;
+            padding: 16px;
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.15);
+        }
+
+        .input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            background: #18181b;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            outline: none;
+        }
+
+        .btn {
+            background: #38bdf8;
+            color: black;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* CHAT */
+        .chat-box {
+            height: 400px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+        }
+
+        .msg-wrap {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            max-width: 85%;
+        }
+
+        .msg-wrap.user-wrap {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #27272a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .msg {
+            padding: 10px 14px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+            position: relative;
+        }
+
+        .user {
+            background: linear-gradient(135deg, #38bdf8, #6366f1);
+            color: white;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.2);
+        }
+
+        .bot {
+            background: #27272a;
+            color: #ecedf6;
+            border-bottom-left-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .typing {
+            font-style: italic;
+            color: #6b7280;
+            font-size: 12px;
+            margin-left: 40px;
+            display: none;
+        }
+
+        /* NAV */
+        .floating-nav {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 420px;
+            z-index: 999;
+        }
+
+        .nav-container {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            padding: 6px;
+            border-radius: 26px;
+            background: rgba(20, 25, 35, 0.75);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+        }
+
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            font-size: 10px;
+            color: #6b7280;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .nav-item span:first-child {
+            font-size: 20px;
+        }
+
+        .nav-item.active {
+            color: #38bdf8;
+            transform: translateY(-4px);
+        }
+
+        #nav-indicator {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            left: 6px;
+            width: calc((100% - 12px) / 5);
+            background: rgba(56, 189, 248, 0.15);
+            border-radius: 18px;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+
+<body data-page="help">
+
+    <header class="fixed top-0 w-full h-16 flex items-center justify-between px-6 bg-zinc-900/70 backdrop-blur-xl">
+        <h1 class="text-sky-400 font-bold text-xl">⚡ Help Center</h1>
+    </header>
+
+    <main class="pt-24 pb-28 px-4 space-y-8">
+
+        <!-- FAQ -->
+        <div>
+            <h2 class="text-lg font-bold mb-3">FAQs</h2>
+
+            <div class="space-y-3">
+
+                <div class="card">
+                    <h3 onclick="toggle(this)" class="cursor-pointer">How to reset password?</h3>
+                    <p class="hidden text-sm text-gray-400 mt-2">Go to Profile → Settings → Reset Password.</p>
+                </div>
+
+                <div class="card">
+                    <h3 onclick="toggle(this)" class="cursor-pointer">How to add tasks?</h3>
+                    <p class="hidden text-sm text-gray-400 mt-2">Open Tasks page and click "Add Task".</p>
+                </div>
+
+                <div class="card">
+                    <h3 onclick="toggle(this)" class="cursor-pointer">How to use tools?</h3>
+                    <p class="hidden text-sm text-gray-400 mt-2">Navigate to Tools and select a feature.</p>
+                </div>
+
+                <div class="card">
+                    <h3 onclick="toggle(this)" class="cursor-pointer">Why is data not updating?</h3>
+                    <p class="hidden text-sm text-gray-400 mt-2">Check internet or refresh the page.</p>
+                </div>
+
+                <div class="card">
+                    <h3 onclick="toggle(this)" class="cursor-pointer">How to contact support?</h3>
+                    <p class="hidden text-sm text-gray-400 mt-2">Use the contact form below.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- MINI CHATGPT -->
+        <div class="card space-y-3 relative">
+            <div class="flex items-center gap-2 mb-2">
+                <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                <h2 class="font-bold text-sky-400">AI Support Assistant</h2>
+            </div>
+
+            <div id="chat" class="chat-box">
+                <div class="msg-wrap">
+                    <div class="avatar">🤖</div>
+                    <div class="msg bot">Hello! I am your Aether AI assistant. How can I help you optimize your life
+                        today?</div>
+                </div>
+            </div>
+
+            <div id="typingIndicator" class="typing">Aether is thinking...</div>
+
+            <div
+                class="flex gap-2 bg-zinc-900/50 p-2 rounded-xl border border-white/5 focus-within:border-sky-500/50 transition-colors">
+                <input id="userInput" class="bg-transparent border-none outline-none flex-1 px-2 text-sm"
+                    placeholder="Ask about stability, tools, or backup...">
+                <button onclick="sendMsg()"
+                    class="bg-sky-500 hover:bg-sky-400 text-black p-2 rounded-lg transition shadow-lg shadow-sky-500/20">
+                    <span class="material-symbols-outlined text-base block">send</span>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- NAV -->
+    <nav class="floating-nav">
+        <div class="nav-container">
+            <div id="nav-indicator"></div>
+
+            <a href="insights.html" class="nav-item" data-page="insights">
+                <span class="material-symbols-outlined">insights</span>
+                <span>Insights</span>
+            </a>
+
+            <a href="history.html" class="nav-item" data-page="history">
+                <span class="material-symbols-outlined">history</span>
+                <span>History</span>
+            </a>
+
+
+
+            <a href="tools.html" class="nav-item" data-page="tools">
+                <span class="material-symbols-outlined">build</span>
+                <span>Tools</span>
+            </a>
+
+            <a href="help.html" class="nav-item" data-page="help">
+                <span class="material-symbols-outlined">support_agent</span>
+                <span>Help</span>
+            </a>
+
+            <a href="profile.html" class="nav-item" data-page="profile">
+                <span class="material-symbols-outlined">person</span>
+                <span>Profile</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        // FAQ toggle
+        function toggle(el) {
+            el.nextElementSibling.classList.toggle("hidden");
+        }
+
+        // CHAT BOT
+        function sendMsg() {
+            let input = document.getElementById("userInput");
+            let chat = document.getElementById("chat");
+            let typing = document.getElementById("typingIndicator");
+
+            let userText = input.value.trim();
+            if (!userText) return;
+
+            // User Message
+            chat.innerHTML += `
+                <div class="msg-wrap user-wrap">
+                    <div class="avatar">👤</div>
+                    <div class="msg user">${userText}</div>
+                </div>
+            `;
+
+            input.value = "";
+            chat.scrollTop = chat.scrollHeight;
+
+            // Show Typing
+            typing.style.display = "block";
+
+            setTimeout(() => {
+                typing.style.display = "none";
+                let reply = getReply(userText.toLowerCase());
+                chat.innerHTML += `
+                    <div class="msg-wrap">
+                        <div class="avatar">🤖</div>
+                        <div class="msg bot">${reply}</div>
+                    </div>
+                `;
+                chat.scrollTop = chat.scrollHeight;
+            }, 1200);
+        }
+
+        function getReply(text) {
+            if (text.includes("task") || text.includes("todo")) return "You can manage your daily goals in the Tools section under 'Task Manager'.";
+            if (text.includes("password") || text.includes("login")) return "Security settings are located in your Profile page under the 'Edit' section.";
+            if (text.includes("tools")) return "We have several tools like Productivity Timer, Water Tracker, and Budgeting available in the Tools tab.";
+            if (text.includes("stability") || text.includes("score")) return "Your stability score is calculated using AI based on your sleep, stress, and work metrics in the Insights tab.";
+            if (text.includes("backup") || text.includes("export")) return "You can backup your data as a JSON file in the Profile settings.";
+            if (text.includes("hello") || text.includes("hi")) return "Hi there! I'm Aether. Ready to analyze some data?";
+            return "That's an interesting question! I recommend checking the specific module in your dashboard or asking about stability metrics.";
+        }
+
+        // NAV
+        const indicator = document.getElementById("nav-indicator");
+        const items = document.querySelectorAll(".nav-item");
+        const page = document.body.dataset.page;
+
+        let index = 0;
+
+        items.forEach((item, i) => {
+            if (item.dataset.page === page) index = i;
+        });
+
+        function setActive(i) {
+            indicator.style.transform = `translateX(${i * 100}%)`;
+
+            items.forEach((item, idx) => {
+                item.classList.toggle("active", idx === i);
+            });
+        }
+
+        setActive(index);
+
+        items.forEach((item, i) => {
+            item.addEventListener("click", () => setActive(i));
+        });
+    </script>
+
+</body>
+
+</html>
